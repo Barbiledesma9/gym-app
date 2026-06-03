@@ -27,7 +27,8 @@ st.markdown("""
     .stTextInput input { font-size: 16px; border-radius: 10px; }
     .stTextArea textarea { font-size: 15px; border-radius: 10px; }
     .stExpander { border: 1px solid #333; border-radius: 14px; margin-bottom: 10px; }
-    .stTabs [data-baseweb="tab"] { font-size: 15px; font-weight: 600; }
+    div[role="radiogroup"] label { font-size: 15px !important; font-weight: 600 !important; }
+    div[role="radiogroup"] { gap: 6px; }
     .score-big { font-size: 52px; font-weight: 900; text-align: center; color: #ff4b4b; padding: 10px 0; }
     .progress-label { font-size: 15px; text-align: center; color: #aaa; margin-bottom: 12px; }
     h1 { font-size: 1.5rem !important; margin-bottom: 0.25rem !important; }
@@ -40,7 +41,7 @@ st.markdown("""
 
 fotos_ejercicios = {
     # DÍA 1 — Rodilla + Glúteos
-    "Terminal Knee Extension (TKE)": "https://s3assets.skimble.com/assets/1948665/image_full.jpg",
+    "Terminal Knee Extension (TKE)": "https://i.ytimg.com/vi/WEcLkuvcMZc/hqdefault.jpg",
     "Sentadilla española (Spanish squat)": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJX3MGggO1NXpq7uwaqixj2oYQpdBsprwxfA&s",
     "Prensa de pierna unilateral": "https://static.strengthlevel.com/images/exercises/single-leg-press/single-leg-press-800.jpg",
     "Leg curl sentado en máquina": "https://static.strengthlevel.com/images/exercises/seated-leg-curl/seated-leg-curl-800.jpg",
@@ -209,15 +210,20 @@ if st.sidebar.button("▶ Iniciar descanso"):
         time.sleep(1)
     timer_ph.success("🔔 ¡A darle!")
 
-# ── TABS ──────────────────────────────────────────────────────────────────────
-tab1, tab2, tab3 = st.tabs(["💪 Entrenamiento", "📅 Almanaque", "📊 Estadísticas"])
+# ── NAVEGACIÓN ────────────────────────────────────────────────────────────────
+st.markdown("### 💪 Rutina Barbie")
+pagina = st.radio(
+    "",
+    ["💪 Entrena", "📅 Almanaque", "📊 Stats"],
+    horizontal=True,
+    label_visibility="collapsed",
+    key="nav_pagina",
+)
 
 # ─────────────────────────────────────────────────────────────────────────────
-# TAB 1: ENTRENAMIENTO
+# PÁGINA: ENTRENAMIENTO
 # ─────────────────────────────────────────────────────────────────────────────
-with tab1:
-    st.markdown("### 💪 Rutina Barbie")
-
+if pagina == "💪 Entrena":
     dia_actual = st.selectbox("📅 ¿Qué toca hoy?", list(rutina_detalle.keys()))
 
     score, completados, total = calcular_score(dia_actual)
@@ -288,10 +294,9 @@ with tab1:
         )
 
 # ─────────────────────────────────────────────────────────────────────────────
-# TAB 2: ALMANAQUE
+# PÁGINA: ALMANAQUE
 # ─────────────────────────────────────────────────────────────────────────────
-with tab2:
-    st.header("📅 Almanaque")
+elif pagina == "📅 Almanaque":
     historial = cargar_historial()
     hoy = date.today()
     year, month = hoy.year, hoy.month
@@ -359,10 +364,9 @@ with tab2:
     """, unsafe_allow_html=True)
 
 # ─────────────────────────────────────────────────────────────────────────────
-# TAB 3: ESTADÍSTICAS
+# PÁGINA: ESTADÍSTICAS
 # ─────────────────────────────────────────────────────────────────────────────
-with tab3:
-    st.header("📊 Estadísticas")
+elif pagina == "📊 Stats":
     historial = cargar_historial()
 
     if not historial:
