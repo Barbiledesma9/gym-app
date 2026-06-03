@@ -6,7 +6,7 @@ import json
 import pathlib
 import calendar as cal_module
 
-st.set_page_config(page_title="Gym Superador Pro v2", page_icon="💪", layout="centered")
+st.set_page_config(page_title="Rutina Barbie", page_icon="💪", layout="centered")
 
 # ── CSS MOBILE-FIRST ──────────────────────────────────────────────────────────
 st.markdown("""
@@ -30,6 +30,9 @@ st.markdown("""
     .stTabs [data-baseweb="tab"] { font-size: 15px; font-weight: 600; }
     .score-big { font-size: 52px; font-weight: 900; text-align: center; color: #ff4b4b; padding: 10px 0; }
     .progress-label { font-size: 15px; text-align: center; color: #aaa; margin-bottom: 12px; }
+    h1 { font-size: 1.5rem !important; margin-bottom: 0.25rem !important; }
+    h2 { font-size: 1.25rem !important; }
+    h3 { font-size: 1.1rem !important; }
     </style>
 """, unsafe_allow_html=True)
 
@@ -37,7 +40,7 @@ st.markdown("""
 
 fotos_ejercicios = {
     # DÍA 1 — Rodilla + Glúteos
-    "Terminal Knee Extension (TKE)": "https://i.ytimg.com/vi/WEcLkuvcMZc/hqdefault.jpg",
+    "Terminal Knee Extension (TKE)": "https://s3assets.skimble.com/assets/1948665/image_full.jpg",
     "Sentadilla española (Spanish squat)": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJX3MGggO1NXpq7uwaqixj2oYQpdBsprwxfA&s",
     "Prensa de pierna unilateral": "https://static.strengthlevel.com/images/exercises/single-leg-press/single-leg-press-800.jpg",
     "Leg curl sentado en máquina": "https://static.strengthlevel.com/images/exercises/seated-leg-curl/seated-leg-curl-800.jpg",
@@ -213,7 +216,7 @@ tab1, tab2, tab3 = st.tabs(["💪 Entrenamiento", "📅 Almanaque", "📊 Estad�
 # TAB 1: ENTRENAMIENTO
 # ─────────────────────────────────────────────────────────────────────────────
 with tab1:
-    st.title("💪 Gym Superador Pro v2")
+    st.markdown("### 💪 Rutina Barbie")
 
     dia_actual = st.selectbox("📅 ¿Qué toca hoy?", list(rutina_detalle.keys()))
 
