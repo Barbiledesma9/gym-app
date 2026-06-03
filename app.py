@@ -2,17 +2,38 @@ import streamlit as st
 import pandas as pd
 from datetime import date
 import time
+import json
+import pathlib
+import calendar as cal_module
 
-st.set_page_config(page_title="Gym Superador Pro v2", page_icon="💪", layout="wide")
+st.set_page_config(page_title="Gym Superador Pro v2", page_icon="💪", layout="centered")
 
+# ── CSS MOBILE-FIRST ──────────────────────────────────────────────────────────
 st.markdown("""
     <style>
-    .stCheckbox { font-size: 20px; }
-    .stExpander { border: 1px solid #ff4b4b; border-radius: 10px; margin-bottom: 10px; }
+    .block-container {
+        max-width: 500px !important;
+        padding: 0.75rem 1rem 3rem 1rem !important;
+    }
+    .stButton > button {
+        min-height: 48px;
+        font-size: 17px;
+        width: 100%;
+        border-radius: 14px;
+        font-weight: 600;
+        margin-top: 4px;
+    }
+    .stCheckbox label { font-size: 18px; padding: 6px 0; }
+    .stTextInput input { font-size: 16px; border-radius: 10px; }
+    .stTextArea textarea { font-size: 15px; border-radius: 10px; }
+    .stExpander { border: 1px solid #333; border-radius: 14px; margin-bottom: 10px; }
+    .stTabs [data-baseweb="tab"] { font-size: 15px; font-weight: 600; }
+    .score-big { font-size: 52px; font-weight: 900; text-align: center; color: #ff4b4b; padding: 10px 0; }
+    .progress-label { font-size: 15px; text-align: center; color: #aaa; margin-bottom: 12px; }
     </style>
-    """, unsafe_allow_html=True)
+""", unsafe_allow_html=True)
 
-# ── DATOS ──────────────────────────────────────────────────────────────────────
+# ── DATOS ─────────────────────────────────────────────────────────────────────
 
 fotos_ejercicios = {
     # DÍA 1 — Rodilla + Glúteos
@@ -68,135 +89,339 @@ fotos_ejercicios = {
 
 rutina_detalle = {
     "🟢 DÍA 1: Rodilla + Glúteos": [
-        ("Terminal Knee Extension (TKE)",      "3 series de 15 reps con banda (activación VMO — hacer SIEMPRE primero)"),
-        ("Sentadilla española (Spanish squat)", "3 series de 45 seg (Isométrico)"),
-        ("Prensa de pierna unilateral",         "4 series de 10 reps por lado (pies BAJOS y juntos = VMO/cuádriceps; pies ALTOS y separados = glúteos)"),
-        ("Leg curl sentado en máquina",         "3 series de 12 reps (bajada 4 seg — fase excéntrica clave para rodilla)"),
-        ("Tibial anterior en pared",            "3 series de 15 reps"),
-        ("Prensa de gemelos (leg press)",       "4 series de 15 reps"),
-        ("Hip thrust pesado",                   "4 series de 8 reps"),
-        ("Abducción en máquina",                "3 series de 15 reps"),
-        ("Polea alta / Jalón al pecho",         "3 series de 12 reps"),
-        ("Cable woodchop",                      "3 series de 12 reps por lado (anti-rotación + fuerza core)"),
+        ("Terminal Knee Extension (TKE)",       "3 series de 15 reps con banda (activación VMO — hacer SIEMPRE primero)"),
+        ("Sentadilla española (Spanish squat)",  "3 series de 45 seg (Isométrico)"),
+        ("Prensa de pierna unilateral",          "4 series de 10 reps por lado (pies BAJOS y juntos = VMO/cuádriceps; pies ALTOS y separados = glúteos)"),
+        ("Leg curl sentado en máquina",          "3 series de 12 reps (bajada 4 seg — fase excéntrica clave para rodilla)"),
+        ("Tibial anterior en pared",             "3 series de 15 reps"),
+        ("Prensa de gemelos (leg press)",        "4 series de 15 reps"),
+        ("Hip thrust pesado",                    "4 series de 8 reps"),
+        ("Abducción en máquina",                 "3 series de 15 reps"),
+        ("Polea alta / Jalón al pecho",          "3 series de 12 reps"),
+        ("Cable woodchop",                       "3 series de 12 reps por lado (anti-rotación + fuerza core)"),
         ("Crunch en polea alta",                 "3 series de 15 reps"),
     ],
     "🟡 DÍA 2: Codo + Pecho + Hombros": [
-        ("Curl en polea baja",                  "4 series de 12 reps"),
+        ("Curl en polea baja",                   "4 series de 12 reps"),
         ("Pushdown en polea (tríceps)",          "4 series de 12 reps"),
         ("Pronosupinación antebrazo",            "3 series de 15 reps"),
-        ("Flexión y extensión de muñeca",       "3 series de 15 reps"),
+        ("Flexión y extensión de muñeca",        "3 series de 15 reps"),
         ("Face pull",                            "3 series de 15 reps"),
         ("Rear delt fly en máquina",             "4 series de 12 reps (deltoides posterior — sube peso cada semana)"),
         ("Press inclinado",                      "4 series de 8-10 reps"),
-        ("Press militar en máquina",            "4 series de 10 reps"),
-        ("Vuelos laterales en máquina",         "3 series de 15 reps"),
-        ("Aperturas en máquina (Chest Fly)",    "3 series de 12 reps"),
-        ("Planchas laterales",                  "3 series de 45 seg por lado"),
-        ("Ab wheel rollout",                    "3 series de 10 reps"),
+        ("Press militar en máquina",             "4 series de 10 reps"),
+        ("Vuelos laterales en máquina",          "3 series de 15 reps"),
+        ("Aperturas en máquina (Chest Fly)",     "3 series de 12 reps"),
+        ("Planchas laterales",                   "3 series de 45 seg por lado"),
+        ("Ab wheel rollout",                     "3 series de 10 reps"),
     ],
     "🔵 DÍA 3: Cadena Posterior": [
-        ("Sumo deadlift",                       "4 series de 8 reps"),
-        ("Sentadilla búlgara",                  "4 series de 8 reps por lado"),
-        ("Peso muerto rumano",                  "4 series de 10 reps"),
-        ("Leg curl acostado en máquina",        "3 series de 12 reps (bajada 4 seg — fase excéntrica clave para rodilla)"),
-        ("Cable kickback (glúteo)",             "3 series de 15 reps por lado"),
-        ("Extensión cadera polea",              "3 series de 15 reps"),
-        ("Aducción en máquina",                 "3 series de 15 reps"),
-        ("Dominadas asistidas",                 "3 series al fallo técnico"),
-        ("Pull over en polea",                  "3 series de 12 reps"),
-        ("Copenhagen plank",                    "3 series de 30 seg por lado"),
-        ("Cable pull-through",                  "4 series de 12 reps (glúteo + isquio en longitud máxima — cadera atrás, no doblar la espalda)"),
+        ("Sumo deadlift",                        "4 series de 8 reps"),
+        ("Sentadilla búlgara",                   "4 series de 8 reps por lado"),
+        ("Peso muerto rumano",                   "4 series de 10 reps"),
+        ("Leg curl acostado en máquina",         "3 series de 12 reps (bajada 4 seg — fase excéntrica clave para rodilla)"),
+        ("Cable kickback (glúteo)",              "3 series de 15 reps por lado"),
+        ("Extensión cadera polea",               "3 series de 15 reps"),
+        ("Aducción en máquina",                  "3 series de 15 reps"),
+        ("Dominadas asistidas",                  "3 series al fallo técnico"),
+        ("Pull over en polea",                   "3 series de 12 reps"),
+        ("Copenhagen plank",                     "3 series de 30 seg por lado"),
+        ("Cable pull-through",                   "4 series de 12 reps (glúteo + isquio en longitud máxima — cadera atrás, no doblar la espalda)"),
     ],
     "🔴 DÍA 4: Fuerza Global": [
-        ("Hack squat en máquina",               "4 series de 8 reps (rodillas rastrean sobre los pies — pies más altos = menos estrés patelofemoral)"),
-        ("Reverse Nordic (cuádriceps)",         "3 series de 8 reps (controlado, sin rebote)"),
-        ("Hip thrust unilateral",               "3 series de 10 reps por lado"),
-        ("Gemelos en máquina sentado",          "4 series de 15 reps"),
-        ("Curl en barra Z",                     "4 series de 10 reps"),
+        ("Hack squat en máquina",                "4 series de 8 reps (rodillas rastrean sobre los pies — pies más altos = menos estrés patelofemoral)"),
+        ("Reverse Nordic (cuádriceps)",          "3 series de 8 reps (controlado, sin rebote)"),
+        ("Hip thrust unilateral",                "3 series de 10 reps por lado"),
+        ("Gemelos en máquina sentado",           "4 series de 15 reps"),
+        ("Curl en barra Z",                      "4 series de 10 reps"),
         ("Extensión tríceps en polea",           "4 series de 12 reps"),
-        ("Press pecho en máquina",              "4 series de 8 reps"),
-        ("Remo sentado en máquina",             "4 series de 10 reps"),
-        ("Curl martillo",                       "3 series de 10 reps"),
-        ("Prensa de piernas (finisher)",        "2 series de 6 reps con máximo peso posible"),
-        ("Plancha lastrada",                    "3 series de 45 seg"),
+        ("Press pecho en máquina",               "4 series de 8 reps"),
+        ("Remo sentado en máquina",              "4 series de 10 reps"),
+        ("Curl martillo",                        "3 series de 10 reps"),
+        ("Prensa de piernas (finisher)",         "2 series de 6 reps con máximo peso posible"),
+        ("Plancha lastrada",                     "3 series de 45 seg"),
     ],
 }
 
-# ── APP ────────────────────────────────────────────────────────────────────────
+# ── HISTORIAL ─────────────────────────────────────────────────────────────────
+HISTORIAL_PATH = pathlib.Path(__file__).parent / "historial.json"
 
-st.title("💪 Gym Superador Pro v2")
+def cargar_historial():
+    if HISTORIAL_PATH.exists():
+        with open(HISTORIAL_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return []
 
-dia_actual = st.selectbox("📅 ¿Qué toca entrenar hoy?", list(rutina_detalle.keys()))
+def guardar_sesion(sesion_dict):
+    hist = cargar_historial()
+    hist.append(sesion_dict)
+    with open(HISTORIAL_PATH, "w", encoding="utf-8") as f:
+        json.dump(hist, f, ensure_ascii=False, indent=2)
 
-# ── Sidebar ──
+# ── SESSION STATE (notas/pesos persisten al cambiar de día) ───────────────────
+for _dia, _lista in rutina_detalle.items():
+    for _nombre, _ in _lista:
+        for _sfx, _val in [("check", False), ("peso", ""), ("dolor", "0 - Sin dolor"), ("notas", "")]:
+            _k = f"{_sfx}_{_nombre}"
+            if _k not in st.session_state:
+                st.session_state[_k] = _val
+
+# ── SCORING ───────────────────────────────────────────────────────────────────
+def calcular_score(dia):
+    lista = rutina_detalle[dia]
+    total = len(lista)
+    completados = sum(1 for n, _ in lista if st.session_state.get(f"check_{n}", False))
+    if total == 0 or completados == 0:
+        return 0, completados, total
+    base = (completados / total) * 100
+    penalty = 0
+    todos_con_peso = True
+    for nombre, _ in lista:
+        if not st.session_state.get(f"check_{nombre}", False):
+            continue
+        dolor = st.session_state.get(f"dolor_{nombre}", "0 - Sin dolor")
+        if "3 - Fuerte" in dolor:
+            penalty += 10
+        elif "2 - Moderado" in dolor:
+            penalty += 5
+        if not st.session_state.get(f"peso_{nombre}", "").strip():
+            todos_con_peso = False
+    bonus = 5 if todos_con_peso else 0
+    return max(0, min(105, round(base - penalty + bonus))), completados, total
+
+# ── SIDEBAR ───────────────────────────────────────────────────────────────────
 st.sidebar.warning(
     "💎 **Protocolo Oro Final:**\n"
     "- 2×30 seg TKE con banda (cada pierna)\n"
     "- 2×30 seg sentadilla isométrica\n"
     "- 2×30 seg plancha"
 )
-
 st.sidebar.subheader("⏱️ Cronómetro Descanso")
 segundos = st.sidebar.number_input("Segundos:", value=60, min_value=1, step=5)
 if st.sidebar.button("▶ Iniciar descanso"):
-    timer_placeholder = st.sidebar.empty()
+    timer_ph = st.sidebar.empty()
     for restante in range(int(segundos), 0, -1):
         color = "🟢" if restante > 10 else "🔴"
-        timer_placeholder.markdown(f"## {color} {restante} seg")
+        timer_ph.markdown(f"## {color} {restante} seg")
         time.sleep(1)
-    timer_placeholder.success("🔔 ¡A darle!")
+    timer_ph.success("🔔 ¡A darle!")
 
-# ── Ejercicios ──
-datos_finales = []
+# ── TABS ──────────────────────────────────────────────────────────────────────
+tab1, tab2, tab3 = st.tabs(["💪 Entrenamiento", "📅 Almanaque", "📊 Estadísticas"])
 
-for ejercicio, objetivo in rutina_detalle[dia_actual]:
-    with st.expander(f"🔹 {ejercicio}"):
-        st.info(f"🎯 **Objetivo:** {objetivo}")
+# ─────────────────────────────────────────────────────────────────────────────
+# TAB 1: ENTRENAMIENTO
+# ─────────────────────────────────────────────────────────────────────────────
+with tab1:
+    st.title("💪 Gym Superador Pro v2")
 
-        col1, col2 = st.columns([1, 1])
+    dia_actual = st.selectbox("📅 ¿Qué toca hoy?", list(rutina_detalle.keys()))
 
-        with col1:
-            check = st.checkbox("✅ Completado", key=f"check_{ejercicio}")
+    score, completados, total = calcular_score(dia_actual)
+    st.progress(completados / total if total else 0)
+    st.markdown(
+        f"<p class='progress-label'>{completados}/{total} ejercicios completados · "
+        f"Puntaje estimado: <b>{score} pts</b></p>",
+        unsafe_allow_html=True,
+    )
+
+    for ejercicio, objetivo in rutina_detalle[dia_actual]:
+        with st.expander(f"🔹 {ejercicio}"):
+            st.info(f"🎯 {objetivo}")
             url_foto = fotos_ejercicios.get(ejercicio, "")
             if url_foto:
-                if st.button("📸 Ver técnica", key=f"btn_{ejercicio}"):
-                    st.image(url_foto, use_container_width=True)
+                st.image(url_foto, use_container_width=True)
+            st.checkbox("✅ Completado", key=f"check_{ejercicio}")
+            st.text_input("🏋️ Peso/Carga", key=f"peso_{ejercicio}", placeholder="Ej: 30 kg")
+            st.select_slider(
+                "😣 Dolor",
+                options=["0 - Sin dolor", "1 - Leve", "2 - Moderado", "3 - Fuerte"],
+                key=f"dolor_{ejercicio}",
+            )
+            st.text_area("📝 Notas", key=f"notas_{ejercicio}", height=80)
 
-        with col2:
-            peso = st.text_input("🏋️ Peso/Carga", key=f"p_{ejercicio}", placeholder="Ej: 30 kg")
-            dolor = st.select_slider("😣 Dolor", options=["0 - Sin dolor", "1 - Leve", "2 - Moderado", "3 - Fuerte"], key=f"d_{ejercicio}")
-            notas = st.text_area("📝 Notas", key=f"n_{ejercicio}", height=70)
+    st.divider()
 
-        if check:
-            datos_finales.append({
-                "Fecha": date.today(),
-                "Ejercicio": ejercicio,
-                "Carga": peso,
-                "Nivel Dolor": dolor,
-                "Notas": notas,
-            })
+    if st.button("✅ Finalizar Sesión", use_container_width=True):
+        ejercicios_data = [
+            {
+                "nombre": nombre,
+                "completado": st.session_state.get(f"check_{nombre}", False),
+                "carga": st.session_state.get(f"peso_{nombre}", ""),
+                "dolor": st.session_state.get(f"dolor_{nombre}", "0 - Sin dolor"),
+                "notas": st.session_state.get(f"notas_{nombre}", ""),
+            }
+            for nombre, _ in rutina_detalle[dia_actual]
+        ]
+        score_f, comp_f, total_f = calcular_score(dia_actual)
+        guardar_sesion({
+            "fecha": str(date.today()),
+            "dia": dia_actual,
+            "puntaje": score_f,
+            "completados": comp_f,
+            "total": total_f,
+            "ejercicios": ejercicios_data,
+        })
 
-st.divider()
-
-# ── Finalizar sesión ──
-if st.button("✅ Finalizar Sesión", use_container_width=True):
-    if datos_finales:
+        emoji_s = "🔥" if score_f > 90 else "💪" if score_f > 70 else "👍" if score_f > 50 else "😅"
         st.balloons()
-        df = pd.DataFrame(datos_finales)
-        st.success(f"¡Sesión completada! {len(datos_finales)} ejercicios registrados.")
-        st.dataframe(df, use_container_width=True)
-        csv = df.to_csv(index=False).encode("utf-8")
+        st.markdown(f"<div class='score-big'>{emoji_s} {score_f} pts</div>", unsafe_allow_html=True)
+        st.success(f"¡Sesión guardada! {comp_f}/{total_f} ejercicios completados.")
+
+        df_csv = pd.DataFrame([{
+            "Fecha": str(date.today()),
+            "Ejercicio": e["nombre"],
+            "Completado": "Sí" if e["completado"] else "No",
+            "Carga": e["carga"],
+            "Dolor": e["dolor"],
+            "Notas": e["notas"],
+        } for e in ejercicios_data])
         st.download_button(
-            label="📥 Descargar sesión (CSV)",
-            data=csv,
-            file_name=f"entrenamiento_{date.today()}.csv",
+            "📥 Descargar sesión (CSV)",
+            data=df_csv.to_csv(index=False).encode("utf-8"),
+            file_name=f"gym_{date.today()}.csv",
             mime="text/csv",
             use_container_width=True,
         )
-    else:
-        st.error("No marcaste ningún ejercicio como completado.")
 
-# ── Link para el celular (ngrok) ──
+# ─────────────────────────────────────────────────────────────────────────────
+# TAB 2: ALMANAQUE
+# ─────────────────────────────────────────────────────────────────────────────
+with tab2:
+    st.header("📅 Almanaque")
+    historial = cargar_historial()
+    hoy = date.today()
+    year, month = hoy.year, hoy.month
+
+    DIA_CSS = {"DÍA 1": "d1", "DÍA 2": "d2", "DÍA 3": "d3", "DÍA 4": "d4"}
+    fechas_sesion = {}
+    for s in historial:
+        dia_str = s.get("dia", "")
+        for key, css in DIA_CSS.items():
+            if key in dia_str:
+                fechas_sesion[s.get("fecha", "")] = css
+                break
+
+    MESES_ES = {
+        1: "Enero", 2: "Febrero", 3: "Marzo", 4: "Abril",
+        5: "Mayo", 6: "Junio", 7: "Julio", 8: "Agosto",
+        9: "Septiembre", 10: "Octubre", 11: "Noviembre", 12: "Diciembre",
+    }
+    sesiones_mes = sum(1 for f in fechas_sesion if f.startswith(f"{year}-{month:02d}"))
+    st.markdown(f"### {MESES_ES[month]} {year} — **{sesiones_mes}** días entrenados 💪")
+
+    cal_html = """
+    <style>
+    .cal-wrap { max-width: 360px; margin: 0 auto; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+    .cal-hdr { font-size: 12px; color: #777; padding: 4px 0; font-weight: 700; }
+    .cal-cell { width: 38px; height: 38px; line-height: 38px; border-radius: 50%;
+                font-size: 14px; margin: auto; cursor: default; }
+    .cal-empty { background: transparent; }
+    .cal-normal { background: #2a2a2a; color: #aaa; }
+    .cal-d1 { background: #1a4731; color: #69d99e; font-weight: 700; }
+    .cal-d2 { background: #4a3500; color: #ffc542; font-weight: 700; }
+    .cal-d3 { background: #0d2d4d; color: #5eb8ff; font-weight: 700; }
+    .cal-d4 { background: #4a0d0d; color: #ff6b6b; font-weight: 700; }
+    .cal-today { outline: 2px solid #ff4b4b; outline-offset: 2px; }
+    </style>
+    <div class="cal-wrap"><div class="cal-grid">
+    <div class="cal-hdr">Lun</div><div class="cal-hdr">Mar</div><div class="cal-hdr">Mié</div>
+    <div class="cal-hdr">Jue</div><div class="cal-hdr">Vie</div><div class="cal-hdr">Sáb</div>
+    <div class="cal-hdr">Dom</div>
+    """
+    for week in cal_module.monthcalendar(year, month):
+        for d in week:
+            if d == 0:
+                cal_html += '<div class="cal-cell cal-empty"></div>'
+            else:
+                fecha_str = f"{year}-{month:02d}-{d:02d}"
+                css_extra = fechas_sesion.get(fecha_str, "normal")
+                today_cls = " cal-today" if d == hoy.day else ""
+                cal_html += f'<div class="cal-cell cal-{css_extra}{today_cls}">{d}</div>'
+    cal_html += "</div></div>"
+    st.markdown(cal_html, unsafe_allow_html=True)
+
+    st.markdown("""
+    <div style="margin-top:20px; font-size:14px; line-height:2.2;">
+    <span style="background:#1a4731;color:#69d99e;padding:3px 10px;border-radius:8px;font-weight:700;">D1</span>
+    &nbsp;Rodilla + Glúteos &nbsp;&nbsp;
+    <span style="background:#4a3500;color:#ffc542;padding:3px 10px;border-radius:8px;font-weight:700;">D2</span>
+    &nbsp;Codo + Pecho<br>
+    <span style="background:#0d2d4d;color:#5eb8ff;padding:3px 10px;border-radius:8px;font-weight:700;">D3</span>
+    &nbsp;Cadena Posterior &nbsp;&nbsp;
+    <span style="background:#4a0d0d;color:#ff6b6b;padding:3px 10px;border-radius:8px;font-weight:700;">D4</span>
+    &nbsp;Fuerza Global
+    </div>
+    """, unsafe_allow_html=True)
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TAB 3: ESTADÍSTICAS
+# ─────────────────────────────────────────────────────────────────────────────
+with tab3:
+    st.header("📊 Estadísticas")
+    historial = cargar_historial()
+
+    if not historial:
+        st.info("Todavía no hay sesiones guardadas. ¡Completá tu primer entrenamiento!")
+    else:
+        scores = [s.get("puntaje", 0) for s in historial]
+        col1, col2, col3 = st.columns(3)
+        col1.metric("Total sesiones", len(historial))
+        col2.metric("Puntaje promedio", round(sum(scores) / len(scores)))
+        col3.metric("Mejor puntaje", max(scores))
+
+        if len(scores) > 1:
+            st.subheader("Evolución del puntaje")
+            df_scores = pd.DataFrame(
+                {"Puntaje": scores},
+                index=[s["fecha"] for s in historial],
+            )
+            st.line_chart(df_scores)
+
+        rows = []
+        for s in historial:
+            for ej in s.get("ejercicios", []):
+                rows.append({
+                    "Fecha": s.get("fecha", ""),
+                    "Día": s.get("dia", ""),
+                    "Ejercicio": ej.get("nombre", ""),
+                    "Completado": "Sí" if ej.get("completado") else "No",
+                    "Carga": ej.get("carga", ""),
+                    "Dolor": ej.get("dolor", ""),
+                    "Notas": ej.get("notas", ""),
+                })
+        df_all = pd.DataFrame(rows)
+
+        st.subheader("Historial completo")
+        opciones = ["Todos"] + sorted(df_all["Ejercicio"].unique().tolist())
+        filtro = st.selectbox("Filtrar por ejercicio", opciones, key="filtro_ejercicio")
+        df_show = df_all if filtro == "Todos" else df_all[df_all["Ejercicio"] == filtro]
+        st.dataframe(df_show, use_container_width=True, hide_index=True)
+
+        st.download_button(
+            "📥 Descargar historial completo (CSV)",
+            data=df_all.to_csv(index=False).encode("utf-8"),
+            file_name="historial_gym.csv",
+            mime="text/csv",
+            use_container_width=True,
+        )
+
+        df_comp = df_all[df_all["Completado"] == "Sí"].copy()
+        if not df_comp.empty:
+            def nivel_dolor(d):
+                s = str(d)
+                if "3" in s: return 3
+                if "2" in s: return 2
+                if "1" in s: return 1
+                return 0
+            df_comp["dolor_num"] = df_comp["Dolor"].apply(nivel_dolor)
+            top_dolor = df_comp.groupby("Ejercicio")["dolor_num"].mean().sort_values(ascending=False).head(10)
+            if top_dolor.max() > 0:
+                st.subheader("🩺 Dolor promedio por ejercicio (top 10)")
+                st.bar_chart(top_dolor)
+
+# ── NGROK ─────────────────────────────────────────────────────────────────────
 try:
     from pyngrok import ngrok
     ngrok.kill()
