@@ -40,110 +40,133 @@ st.markdown("""
 # ── DATOS ─────────────────────────────────────────────────────────────────────
 
 fotos_ejercicios = {
-    # DÍA 1 — Rodilla + Glúteos
-    "Terminal Knee Extension (TKE)": "https://i.ytimg.com/vi/WEcLkuvcMZc/hqdefault.jpg",
+    # DÍA 1 — Cuádriceps + Rodilla
+    "Terminal Knee Extension (TKE)": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJU0MSBAZA9DbWrMHr29ExhyrzskeJR65mGV-oLcHReJZsxJQwSfQV-5mQ&s=10",
     "Sentadilla española (Spanish squat)": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJX3MGggO1NXpq7uwaqixj2oYQpdBsprwxfA&s",
+    "Sentadilla frontal con barra": "https://static.strengthlevel.com/images/exercises/front-squat/front-squat-800.jpg",
     "Prensa de pierna unilateral": "https://static.strengthlevel.com/images/exercises/single-leg-press/single-leg-press-800.jpg",
+    "Zancada frontal con mancuernas": "https://static.strengthlevel.com/images/exercises/dumbbell-lunge/dumbbell-lunge-800.jpg",
+    "Extensión de cuádriceps en máquina": "https://static.strengthlevel.com/images/exercises/leg-extension/leg-extension-800.jpg",
     "Leg curl sentado en máquina": "https://static.strengthlevel.com/images/exercises/seated-leg-curl/seated-leg-curl-800.jpg",
     "Tibial anterior en pared": "https://fisiolution.com/wp-content/uploads/2024/09/FOTO-6-MARTA-OK-PERIOTITIS-750x266.jpg",
     "Prensa de gemelos (leg press)": "https://static.strengthlevel.com/images/exercises/sled-press-calf-raise/sled-press-calf-raise-800.jpg",
-    "Hip thrust pesado": "https://static.strengthlevel.com/images/exercises/hip-thrust/hip-thrust-800.jpg",
-    "Abducción en máquina": "https://eresfitness.com/wp-content/uploads/36111105-Lever-Seated-Hip-Abduction-female_Hips_max.webp",
-    "Polea alta / Jalón al pecho": "https://eresfitness.com/wp-content/uploads/2019/05/Jal%C3%B3n-o-Polea-al-pecho-M%C3%BAsculos-involucrados.jpg.webp",
-    "Cable woodchop": "https://weighttraining.guide/wp-content/uploads/2017/06/Cable-wood-chop-resized.png",
-    "Crunch en polea alta": "https://i.pinimg.com/736x/6e/88/ed/6e88edf2aa0af2716dde54d389e10f8e.jpg",
-    # DÍA 2 — Codo + Pecho + Hombros
-    "Curl en polea baja": "https://static.strengthlevel.com/images/exercises/cable-bicep-curl/cable-bicep-curl-800.jpg",
-    "Pushdown en polea (tríceps)": "https://static.strengthlevel.com/images/exercises/tricep-pushdown/tricep-pushdown-800.jpg",
-    "Pronosupinación antebrazo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTp--6JCdbo4h6lyvbGmykoSMvxxCHFni_Lig&s",
-    "Flexión y extensión de muñeca": "https://centrorubiovalor.es/wp-content/uploads/2015/01/dibu-1-manos-dentro-del-texto-peque%C3%B1o-copia2.jpg",
-    "Face pull": "https://weighttraining.guide/wp-content/uploads/2016/10/Face-pull-resized.png",
-    "Rear delt fly en máquina": "https://static.strengthlevel.com/images/exercises/machine-reverse-fly/machine-reverse-fly-800.jpg",
-    "Press inclinado": "https://cdn.shopify.com/s/files/1/0269/5551/3900/files/Incline-Barbell-Bench-Press_dc0c6279-d038-44f5-a682-54c2a5e2602c_600x600.png?v=1612137944",
-    "Press militar en máquina": "https://static.strengthlevel.com/images/exercises/machine-shoulder-press/machine-shoulder-press-800.jpg",
-    "Vuelos laterales en máquina": "https://static.strengthlevel.com/images/exercises/machine-lateral-raise/machine-lateral-raise-800.jpg",
-    "Aperturas en máquina (Chest Fly)": "https://static.strengthlevel.com/images/exercises/machine-chest-fly/machine-chest-fly-800.jpg",
-    "Planchas laterales": "https://mdurance.com/wp-content/uploads/2025/04/imag-ejer1_plancha-lateral.png",
-    "Ab wheel rollout": "https://weighttraining.guide/wp-content/uploads/2016/10/wheel-rollout-resized.png",
-    # DÍA 3 — Cadena Posterior
-    "Sumo deadlift": "https://www.soletreadmills.com/cdn/shop/articles/A_3D_image_of_a_woman_performing_sumo_deadlifts.png?crop=center&height=1200&v=1747153466&width=1200",
-    "Sentadilla búlgara": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZAjNBJ4hpKfzla4522aAH56JNnT3VYAQeeA&s",
-    "Peso muerto rumano": "https://cdn.shopify.com/s/files/1/0425/7667/4983/files/2_c9560585-c10c-48ec-a77a-d07a5d1bb3a4.png?v=1706627009",
-    "Leg curl acostado en máquina": "https://static.strengthlevel.com/images/exercises/lying-leg-curl/lying-leg-curl-800.jpg",
-    "Cable kickback (glúteo)": "https://cdn.athlemove.com/0f482ea6-18ef-455b-812e-65425b078110.webp?width=3840&signature=309395eba6d408e2a03325d071f972c42d2c6d06cd8409df6eec8b08e3659964",
-    "Extensión cadera polea": "https://static.strengthlevel.com/images/exercises/cable-hip-extension/cable-hip-extension-800.jpg",
-    "Aducción en máquina": "https://eresfitness.com/wp-content/uploads/36121105-Lever-Seated-Hip-Adduction-female_Thighs_max.webp",
-    "Dominadas asistidas": "https://eresfitness.com/wp-content/uploads/2020/02/25291105-Assisted-Pull-up-female_Back_max.png",
-    "Pull over en polea": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuMwaCpd2sFFdY3d_bOCXJfT2E143jW-ubFw&s",
-    "Copenhagen plank": "https://i0.wp.com/e3rehab.com/wp-content/uploads/2024/05/Copenhagen-Plank-on-Box-scaled.jpg?fit=2560%2C1440&ssl=1",
-    "Cable pull-through": "https://weighttraining.guide/wp-content/uploads/2016/10/Cable-Pull-Through-resized.png",
-    # DÍA 4 — Fuerza Global
-    "Hack squat en máquina": "https://eresfitness.com/wp-content/uploads/2020/12/07411105-Sled-Closer-Hack-Squat_Thighs_max.png",
-    "Reverse Nordic (cuádriceps)": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0ZJRn9BctSDY0rIi7UuoxkU_bGK6H6VIrfg&s",
-    "Hip thrust unilateral": "https://i.pinimg.com/736x/6e/8d/2b/6e8d2b717f7c751c16447ab7e9525b35.jpg",
     "Gemelos en máquina sentado": "https://static.strengthlevel.com/images/exercises/seated-calf-raise/seated-calf-raise-800.jpg",
-    "Curl en barra Z": "https://static.strengthlevel.com/images/exercises/ez-bar-curl/ez-bar-curl-800.jpg",
-    "Extensión tríceps en polea": "https://static.strengthlevel.com/images/exercises/cable-overhead-tricep-extension/cable-overhead-tricep-extension-800.jpg",
-    "Press pecho en máquina": "https://static.strengthlevel.com/images/exercises/chest-press/chest-press-800.jpg",
+    "Abducción en máquina": "https://eresfitness.com/wp-content/uploads/36111105-Lever-Seated-Hip-Abduction-female_Hips_max.webp",
+    "Plancha con elevación de pierna alterna": "https://static.strengthlevel.com/images/exercises/plank/plank-800.jpg",
+
+    # DÍA 2 — Empuje: Pecho + Hombro + Tríceps + Core (con protocolo de codo)
+    "Extensión de codo con banda (activación)": "https://static.strengthlevel.com/images/exercises/tricep-pushdown/tricep-pushdown-800.jpg",
+    "Press banca con barra": "https://static.strengthlevel.com/images/exercises/bench-press/bench-press-800.jpg",
+    "Press inclinado con mancuernas": "https://static.strengthlevel.com/images/exercises/incline-dumbbell-bench-press/incline-dumbbell-bench-press-800.jpg",
+    "Press militar con barra": "https://static.strengthlevel.com/images/exercises/shoulder-press/shoulder-press-800.jpg",
+    "Elevaciones laterales con mancuerna": "https://static.strengthlevel.com/images/exercises/dumbbell-lateral-raise/dumbbell-lateral-raise-800.jpg",
+    "Press cerrado con mancuernas (agarre neutro)": "https://static.strengthlevel.com/images/exercises/close-grip-dumbbell-bench-press/close-grip-dumbbell-bench-press-800.jpg",
+    "Aperturas con mancuernas (Dumbbell Fly)": "https://static.strengthlevel.com/images/exercises/dumbbell-fly/dumbbell-fly-800.jpg",
+    "Pushdown en polea (tríceps)": "https://static.strengthlevel.com/images/exercises/tricep-pushdown/tricep-pushdown-800.jpg",
+    "Extensión de tríceps en polea alta (codo protegido)": "https://static.strengthlevel.com/images/exercises/cable-overhead-tricep-extension/cable-overhead-tricep-extension-800.jpg",
+    "Face pull": "https://static.strengthlevel.com/images/exercises/face-pull/face-pull-800.jpg",
+    "Ab wheel rollout": "https://static.strengthlevel.com/images/exercises/ab-wheel-rollout/ab-wheel-rollout-800.jpg",
+    "Planchas laterales": "https://mdurance.com/wp-content/uploads/2025/04/imag-ejer1_plancha-lateral.png",
+
+    # DÍA 3 — Posterior: Glúteo + Isquios + Zona Media
+    "Peso muerto rumano con barra": "https://cdn.shopify.com/s/files/1/0425/7667/4983/files/2_c9560585-c10c-48ec-a77a-d07a5d1bb3a4.png?v=1706627009",
+    "Hip thrust pesado": "https://static.strengthlevel.com/images/exercises/hip-thrust/hip-thrust-800.jpg",
+    "Sentadilla búlgara con mancuernas": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZAjNBJ4hpKfzla4522aAH56JNnT3VYAQeeA&s",
+    "Nordic curl (excéntrico)": "https://static.strengthlevel.com/images/exercises/nordic-hamstring-curl/nordic-hamstring-curl-800.jpg",
+    "Leg curl acostado en máquina": "https://static.strengthlevel.com/images/exercises/lying-leg-curl/lying-leg-curl-800.jpg",
+    "Cable pull-through": "https://static.strengthlevel.com/images/exercises/cable-pull-through/cable-pull-through-800.jpg",
+    "Hip thrust unilateral": "https://static.strengthlevel.com/images/exercises/single-leg-hip-thrust/single-leg-hip-thrust-800.jpg",
+    "Zancada lateral con mancuernas": "https://static.strengthlevel.com/images/exercises/side-lunge/side-lunge-800.jpg",
+    "Aducción en máquina": "https://eresfitness.com/wp-content/uploads/36121105-Lever-Seated-Hip-Adduction-female_Thighs_max.webp",
+    "Pallof press (anti-rotación)": "https://static.strengthlevel.com/images/exercises/pallof-press/pallof-press-800.jpg",
+
+    # DÍA 4 — Tracción: Espalda + Bíceps + Core (con protección de codo/muñeca)
+    "Dominadas asistidas": "https://eresfitness.com/wp-content/uploads/2020/02/25291105-Assisted-Pull-up-female_Back_max.png",
+    "Remo en máquina inclinada": "https://static.strengthlevel.com/images/exercises/t-bar-row/t-bar-row-800.jpg",
+    "Polea alta / Jalón al pecho": "https://static.strengthlevel.com/images/exercises/lat-pulldown/lat-pulldown-800.jpg",
     "Remo sentado en máquina": "https://static.strengthlevel.com/images/exercises/seated-cable-row/seated-cable-row-800.jpg",
+    "Pull over en polea": "https://mundoentrenamiento.com/wp-content/uploads/2021/07/pull-over-polea-alta.png",
+    "Curl en barra Z": "https://static.strengthlevel.com/images/exercises/ez-bar-curl/ez-bar-curl-800.jpg",
     "Curl martillo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe08VAEKd6u1OnVw8PKyActfm9V0QM3Z2qzQ&s",
-    "Prensa de piernas (finisher)": "https://eresfitness.com/wp-content/uploads/2020/12/07391105-Sled-45%C2%B0-Leg-Press_Hips_max.png",
+    "Curl inverso en polea baja (protección de codo)": "https://static.strengthlevel.com/images/exercises/reverse-cable-curl/reverse-cable-curl-800.jpg",
+    "Crunch en polea alta": "https://i.pinimg.com/736x/6e/88/ed/6e88edf2aa0af2716dde54d389e10f8e.jpg",
+    "Cable woodchop": "https://weighttraining.guide/wp-content/uploads/2017/06/Cable-wood-chop-resized.png",
+
+    # DÍA 5 — Fuerza Global: Pierna Pesada + Core Intenso
+    "Peso muerto convencional con barra": "https://static.strengthlevel.com/images/exercises/deadlift/deadlift-800.jpg",
+    "Sentadilla goblet pesada con mancuerna": "https://static.strengthlevel.com/images/exercises/goblet-squat/goblet-squat-800.jpg",
+    "Zancada caminando con mancuernas": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYu_oI6e8HP0BFnOgFL5I2UG_HBI_G-tJRbSRhPC2RFA&s=10",
+    "Prensa de piernas (finisher)": "https://static.strengthlevel.com/images/exercises/sled-leg-press/sled-leg-press-800.jpg",
+    "Gemelos de pie con barra": "https://static.strengthlevel.com/images/exercises/barbell-calf-raise/barbell-calf-raise-800.jpg",
+    "Elevación de rodillas colgado": "https://static.strengthlevel.com/images/exercises/hanging-leg-raise/hanging-leg-raise-800.jpg",
     "Plancha lastrada": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKR2siQYtdyn8aiRAoyqnbRonvSXJZt_mH9A&s",
+    "Russian twist con disco": "https://static.strengthlevel.com/images/exercises/russian-twist/russian-twist-800.jpg",
 }
 
 rutina_detalle = {
-    "🟢 DÍA 1: Rodilla + Glúteos": [
+    "🟢 DÍA 1: Cuádriceps + Rodilla": [
         ("Terminal Knee Extension (TKE)",       "3 series de 15 reps con banda (activación VMO — hacer SIEMPRE primero)"),
         ("Sentadilla española (Spanish squat)",  "3 series de 45 seg (Isométrico)"),
-        ("Prensa de pierna unilateral",          "4 series de 10 reps por lado (pies BAJOS y juntos = VMO/cuádriceps; pies ALTOS y separados = glúteos)"),
+        ("Sentadilla frontal con barra",         "4 series de 6 reps (muy potente, cuádriceps dominante, torso erguido, rodillas sobre los pies — reemplaza al hack)"),
+        ("Prensa de pierna unilateral",          "4 series de 10 reps por lado (pies BAJOS y juntos = VMO/cuádriceps)"),
+        ("Zancada frontal con mancuernas",       "3 series de 10 reps por lado (controlada, sin rebote)"),
+        ("Extensión de cuádriceps en máquina",   "3 series de 15 reps (rango medio, sin bloqueo total — aislamiento puntual de cuádriceps)"),
         ("Leg curl sentado en máquina",          "3 series de 12 reps (bajada 4 seg — fase excéntrica clave para rodilla)"),
         ("Tibial anterior en pared",             "3 series de 15 reps"),
-        ("Prensa de gemelos (leg press)",        "4 series de 15 reps"),
-        ("Hip thrust pesado",                    "4 series de 8 reps"),
-        ("Abducción en máquina",                 "3 series de 15 reps"),
-        ("Polea alta / Jalón al pecho",          "3 series de 12 reps"),
-        ("Cable woodchop",                       "3 series de 12 reps por lado (anti-rotación + fuerza core)"),
-        ("Crunch en polea alta",                 "3 series de 15 reps"),
+        ("Prensa de gemelos (leg press)",        "4 series de 15 reps (gastrocnemio)"),
+        ("Gemelos en máquina sentado",           "3 series de 15 reps (sóleo)"),
+        ("Abducción en máquina",                 "3 series de 15 reps (glúteo medio)"),
+        ("Plancha con elevación de pierna alterna", "3 series de 12 reps por lado (core + estabilidad de cadera)"),
     ],
-    "🟡 DÍA 2: Codo + Pecho + Hombros": [
-        ("Curl en polea baja",                   "4 series de 12 reps"),
+    "🟡 DÍA 2: Empuje — Pecho + Hombro + Tríceps + Core": [
+        ("Extensión de codo con banda (activación)", "3 series de 15 reps con banda liviana (activación del codo — hacer SIEMPRE primero, sin dolor)"),
+        ("Press banca con barra",                "4 series de 6 reps (potencia — sube peso cada semana)"),
+        ("Press inclinado con mancuernas",       "4 series de 10 reps"),
+        ("Press militar con barra",              "4 series de 6 reps"),
+        ("Elevaciones laterales con mancuerna",  "4 series de 15 reps"),
+        ("Press cerrado con mancuernas (agarre neutro)", "3 series de 10 reps (pecho + tríceps, agarre neutro — reemplaza a los fondos, no lastima el codo)"),
+        ("Aperturas con mancuernas (Dumbbell Fly)", "3 series de 12 reps"),
         ("Pushdown en polea (tríceps)",          "4 series de 12 reps"),
-        ("Pronosupinación antebrazo",            "3 series de 15 reps"),
-        ("Flexión y extensión de muñeca",        "3 series de 15 reps"),
-        ("Face pull",                            "3 series de 15 reps"),
-        ("Rear delt fly en máquina",             "4 series de 12 reps (deltoides posterior — sube peso cada semana)"),
-        ("Press inclinado",                      "4 series de 8-10 reps"),
-        ("Press militar en máquina",             "4 series de 10 reps"),
-        ("Vuelos laterales en máquina",          "3 series de 15 reps"),
-        ("Aperturas en máquina (Chest Fly)",     "3 series de 12 reps"),
-        ("Planchas laterales",                   "3 series de 45 seg por lado"),
+        ("Extensión de tríceps en polea alta (codo protegido)", "3 series de 12 reps (cuerda, tensión constante — más suave para el codo que la extensión con mancuerna)"),
+        ("Face pull",                            "3 series de 15 reps (deltoides posterior)"),
         ("Ab wheel rollout",                     "3 series de 10 reps"),
+        ("Planchas laterales",                   "3 series de 45 seg por lado"),
     ],
-    "🔵 DÍA 3: Cadena Posterior": [
-        ("Sumo deadlift",                        "4 series de 8 reps"),
-        ("Sentadilla búlgara",                   "4 series de 8 reps por lado"),
-        ("Peso muerto rumano",                   "4 series de 10 reps"),
-        ("Leg curl acostado en máquina",         "3 series de 12 reps (bajada 4 seg — fase excéntrica clave para rodilla)"),
-        ("Cable kickback (glúteo)",              "3 series de 15 reps por lado"),
-        ("Extensión cadera polea",               "3 series de 15 reps"),
-        ("Aducción en máquina",                  "3 series de 15 reps"),
-        ("Dominadas asistidas",                  "3 series al fallo técnico"),
-        ("Pull over en polea",                   "3 series de 12 reps"),
-        ("Copenhagen plank",                     "3 series de 30 seg por lado"),
+    "🔵 DÍA 3: Posterior — Glúteo + Isquios + Zona Media": [
+        ("Peso muerto rumano con barra",         "4 series de 8 reps (cadera atrás, barra pegada a la pierna — isquios + glúteo)"),
+        ("Hip thrust pesado",                    "4 series de 6 reps (pausa 1 seg arriba, sube peso cada semana — glúteo máximo)"),
+        ("Sentadilla búlgara con mancuernas",    "4 series de 8 reps por lado (glúteo + cuádriceps)"),
+        ("Nordic curl (excéntrico)",             "3 series de 6-8 reps (isquiotibiales, muy potente y efectivo — asistido si hace falta)"),
+        ("Leg curl acostado en máquina",         "3 series de 12 reps (bajada 4 seg — isquiotibiales)"),
         ("Cable pull-through",                   "4 series de 12 reps (glúteo + isquio en longitud máxima — cadera atrás, no doblar la espalda)"),
+        ("Hip thrust unilateral",                "3 series de 10 reps por lado (glúteo unilateral)"),
+        ("Zancada lateral con mancuernas",       "3 series de 10 reps por lado (glúteo medio + aductores)"),
+        ("Aducción en máquina",                  "3 series de 15 reps (aductores)"),
+        ("Copenhagen plank",                     "3 series de 30 seg por lado (aductores + core) [sin foto disponible por ahora]"),
+        ("Pallof press (anti-rotación)",         "3 series de 12 reps por lado (core)"),
     ],
-    "🔴 DÍA 4: Fuerza Global": [
-        ("Hack squat en máquina",                "4 series de 8 reps (rodillas rastrean sobre los pies — pies más altos = menos estrés patelofemoral)"),
-        ("Reverse Nordic (cuádriceps)",          "3 series de 8 reps (controlado, sin rebote)"),
-        ("Hip thrust unilateral",                "3 series de 10 reps por lado"),
-        ("Gemelos en máquina sentado",           "4 series de 15 reps"),
+    "🟠 DÍA 4: Tracción — Espalda + Bíceps + Core": [
+        ("Dominadas asistidas",                  "4 series al fallo técnico (lastradas si podés en vez de asistidas)"),
+        ("Remo en máquina inclinada",            "4 series de 10 reps (apoyo en pecho, espalda media)"),
+        ("Polea alta / Jalón al pecho",          "4 series de 10 reps"),
+        ("Remo sentado en máquina",              "3 series de 10 reps"),
+        ("Pull over en polea",                   "3 series de 12 reps"),
         ("Curl en barra Z",                      "4 series de 10 reps"),
-        ("Extensión tríceps en polea",           "4 series de 12 reps"),
-        ("Press pecho en máquina",               "4 series de 8 reps"),
-        ("Remo sentado en máquina",              "4 series de 10 reps"),
         ("Curl martillo",                        "3 series de 10 reps"),
+        ("Curl inverso en polea baja (protección de codo)", "3 series de 12 reps (agarre prono fijo, SIN girar la muñeca — fortalece extensores del codo)"),
+        ("Crunch en polea alta",                 "3 series de 15 reps"),
+        ("Cable woodchop",                       "3 series de 12 reps por lado (anti-rotación + fuerza core)"),
+    ],
+    "🔴 DÍA 5: Fuerza Global — Pierna Pesada + Core Intenso": [
+        ("Peso muerto convencional con barra",   "5 series de 5 reps (técnica prioritaria, cadena posterior completa — reemplaza al sumo)"),
+        ("Sentadilla goblet pesada con mancuerna", "4 series de 8 reps (cuádriceps + glúteo, controlado — reemplaza al hack)"),
+        ("Zancada caminando con mancuernas",     "3 series de 12 pasos por lado"),
         ("Prensa de piernas (finisher)",         "2 series de 6 reps con máximo peso posible"),
+        ("Gemelos de pie con barra",             "4 series de 15 reps"),
+        ("Elevación de rodillas colgado",        "4 series de 12 reps"),
+        ("Ab wheel rollout",                     "3 series de 10 reps"),
         ("Plancha lastrada",                     "3 series de 45 seg"),
+        ("Russian twist con disco",              "3 series de 20 reps (10 por lado)"),
     ],
 }
 
@@ -301,7 +324,7 @@ elif pagina == "📅 Almanaque":
     hoy = date.today()
     year, month = hoy.year, hoy.month
 
-    DIA_CSS = {"DÍA 1": "d1", "DÍA 2": "d2", "DÍA 3": "d3", "DÍA 4": "d4"}
+    DIA_CSS = {"DÍA 1": "d1", "DÍA 2": "d2", "DÍA 3": "d3", "DÍA 4": "d4", "DÍA 5": "d5"}
     fechas_sesion = {}
     for s in historial:
         dia_str = s.get("dia", "")
@@ -330,7 +353,8 @@ elif pagina == "📅 Almanaque":
     .cal-d1 { background: #1a4731; color: #69d99e; font-weight: 700; }
     .cal-d2 { background: #4a3500; color: #ffc542; font-weight: 700; }
     .cal-d3 { background: #0d2d4d; color: #5eb8ff; font-weight: 700; }
-    .cal-d4 { background: #4a0d0d; color: #ff6b6b; font-weight: 700; }
+    .cal-d4 { background: #4a2a00; color: #ffab40; font-weight: 700; }
+    .cal-d5 { background: #4a0d0d; color: #ff6b6b; font-weight: 700; }
     .cal-today { outline: 2px solid #ff4b4b; outline-offset: 2px; }
     </style>
     <div class="cal-wrap"><div class="cal-grid">
@@ -353,13 +377,15 @@ elif pagina == "📅 Almanaque":
     st.markdown("""
     <div style="margin-top:20px; font-size:14px; line-height:2.2;">
     <span style="background:#1a4731;color:#69d99e;padding:3px 10px;border-radius:8px;font-weight:700;">D1</span>
-    &nbsp;Rodilla + Glúteos &nbsp;&nbsp;
+    &nbsp;Cuádriceps + Rodilla &nbsp;&nbsp;
     <span style="background:#4a3500;color:#ffc542;padding:3px 10px;border-radius:8px;font-weight:700;">D2</span>
-    &nbsp;Codo + Pecho<br>
+    &nbsp;Empuje<br>
     <span style="background:#0d2d4d;color:#5eb8ff;padding:3px 10px;border-radius:8px;font-weight:700;">D3</span>
-    &nbsp;Cadena Posterior &nbsp;&nbsp;
-    <span style="background:#4a0d0d;color:#ff6b6b;padding:3px 10px;border-radius:8px;font-weight:700;">D4</span>
-    &nbsp;Fuerza Global
+    &nbsp;Posterior (Glúteo) &nbsp;&nbsp;
+    <span style="background:#4a2a00;color:#ffab40;padding:3px 10px;border-radius:8px;font-weight:700;">D4</span>
+    &nbsp;Tracción<br>
+    <span style="background:#4a0d0d;color:#ff6b6b;padding:3px 10px;border-radius:8px;font-weight:700;">D5</span>
+    &nbsp;Fuerza Global (Pierna)
     </div>
     """, unsafe_allow_html=True)
 
